@@ -1,0 +1,37 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-mist: #f7f5ff;
+  --color-lavender: #a78bfa;
+  --color-deep: #7c65b5;
+  --color-ink: #292536;
+  --color-body: #6f6b7a;
+  --color-line: #e8e2f5;
+
+  --font-display: 'Playfair Display Variable', Georgia, serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(124 101 181 / 0.06), 0 10px 30px -14px rgb(124 101 181 / 0.2);
+  --shadow-lift: 0 2px 4px rgb(124 101 181 / 0.08), 0 22px 44px -18px rgb(124 101 181 / 0.34);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; color-scheme: light; }
+  body { background: #fff; color: var(--color-body); font-family: var(--font-sans); line-height: 1.65; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); color: var(--color-ink); font-variant-numeric: lining-nums; text-wrap: balance; line-height: 1.15; }
+  p { text-wrap: pretty; }
+  button { cursor: pointer; }
+  ::selection { background: #ddd2fd; color: var(--color-ink); }
+  :focus-visible { outline: 3px solid var(--color-deep); outline-offset: 3px; }
+}
+
+/* Entrance: content is only hidden once React has marked it as waiting. */
+.reveal { transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal[data-waiting='true'] { opacity: 0; transform: translateY(14px); }
+
+dialog::backdrop { background: rgb(232 226 245 / 0.88); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
