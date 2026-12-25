@@ -11,9 +11,11 @@ import Certificates from './components/sections/Certificates.jsx';
 import Education from './components/sections/Education.jsx';
 import Contact from './components/sections/Contact.jsx';
 import CertificateDialog from './components/ui/CertificateDialog.jsx';
+import { useSmoothScroll } from './hooks/useSmoothScroll.js';
 
 export default function App() {
   const [openCertificate, setOpenCertificate] = useState(null);
+  useSmoothScroll({ paused: Boolean(openCertificate) });
 
   return (
     <>
